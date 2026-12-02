@@ -1,0 +1,221 @@
+/*
+  Global styles: design tokens, a small reset and shared bits like buttons.
+  Each component imports its own CSS file for everything else.
+*/
+:root {
+  --pink: #d66e9d;
+
+  --paper: #f0f0f0;
+  --raised: #ffffff;
+  --ink: #111111;
+  --ink-soft: #4a4a4a;
+  --rule: #d4d4d4;
+  /* The same pink but darker so link text is readable on light grey. */
+  --link: #9f2d60;
+  --focus: #9f2d60;
+
+  /*
+    The experiment "stage" and anything drawn on it. Pink and this grey are
+    almost equally light, so pink can't be text here: it fills things you can
+    press, with black on top.
+  */
+  --stage: #949494;
+  --on-stage: #000000;
+  --on-stage-soft: #141414;
+  /* White: the fixation cross, focus rings and large text only (3:1). This grey
+     is as light as it can go with white still readable on it. */
+  --on-stage-light: #ffffff;
+  --accent: var(--pink);
+  --on-accent: #000000;
+
+  --font: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Type scale in px: 14, 18 (body), 21, 24, 36, 48 */
+  --step--1: 0.875rem;
+  --step-0: 1.125rem;
+  --step-1: 1.3125rem;
+  --step-2: 1.5rem;
+  --step-3: 2.25rem;
+  --step-4: 3rem;
+  /*
+    88px, or smaller on narrow screens. 14 equal-width characters, and 11vw keeps that line
+    on screen at any width.
+  */
+  --step-hero: min(5.5rem, 11vw);
+
+  --gutter: clamp(1rem, 5vw, 3rem);
+  --measure: 46rem;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #181818;
+    --raised: #222222;
+    --ink: #ececec;
+    --ink-soft: #a8a8a8;
+    --rule: #333333;
+    --link: var(--pink);
+    --focus: var(--pink);
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Leave room for the fixed nav bar when jumping to a section. */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -5rem;
+  left: 1rem;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Buttons (and links styled as buttons) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.7rem 1.4rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn--primary:hover {
+  background: color-mix(in srgb, var(--accent), #ffffff 35%);
+}
+
+.btn--ghost {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+.btn--ghost:hover {
+  background: rgb(255 255 255 / 0.2);
+}
+
+/*
+  Links on the grey stage (the hero and the contact band) are black. Pink is
+  for things you can press, so it shows behind a link when you point at it.
+*/
+:is(.hero, .contact) a:not(.btn) {
+  color: var(--on-stage);
+  border-radius: 2px;
+}
+
+:is(.hero, .contact) a:not(.btn):hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* An inline list of links, used under publications and projects. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

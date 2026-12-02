@@ -1,0 +1,317 @@
+/*
+ * Styles shared by every jsPsych demo. runDemo() puts the class "demo" on the
+ * element jsPsych draws into, so all of these apply to every demo. A demo's
+ * own stylesheet adds only what's particular to it, such as the flanker arrows.
+ *
+ * jsPsych ships a stylesheet (jspsych/css/jspsych.css), but it embeds the
+ * Open Sans font files, which would add about 170 KB to this site. These rules
+ * cover the parts of it the demos use, styled for the hero's grey stage.
+ * Colours and sizes come from the custom properties in src/index.css.
+ */
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* jsPsych focuses this element so it can hear key presses. */
+.demo:focus {
+  outline: none;
+}
+
+.demo .jspsych-content-wrapper {
+  width: 100%;
+}
+
+.demo .jspsych-content {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+}
+
+/* jsPsych's progress bar. Its message reads "Trial 3 of 12". */
+#jspsych-progressbar-container {
+  display: grid;
+  gap: 0.5rem;
+  width: min(100%, 20rem);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  color: var(--on-stage-soft);
+}
+
+#jspsych-progressbar-outer {
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(0 0 0 / 0.3);
+  overflow: hidden;
+}
+
+#jspsych-progressbar-inner {
+  height: 100%;
+  background: var(--accent);
+  transition: width 200ms ease-out;
+}
+
+.demo:has(.demo-debrief) #jspsych-progressbar-container {
+  display: none;
+}
+
+/* Trial screens */
+.demo-trial {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+}
+
+/* A fixed height, so the screen doesn't jump between fixation, stimulus and feedback. */
+.demo-display {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: clamp(6rem, 18vw, 10rem);
+}
+
+.demo-fixation {
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--on-stage-light);
+}
+
+.demo-feedback {
+  margin: 0;
+  font-size: var(--step-3);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-feedback--correct {
+  padding: 0 0.4em;
+  border-radius: 0.3em;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.demo-feedback--wrong {
+  color: var(--on-stage-light);
+}
+
+.demo-feedback--timeout {
+  color: var(--on-stage-soft);
+}
+
+.demo-instruction {
+  margin: 0;
+  color: var(--on-stage-soft);
+}
+
+/* Response keys: keycap hints on a keyboard, real buttons on touch screens. */
+.demo-keys,
+#jspsych-html-button-response-btngroup {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.demo-key {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: clamp(8rem, 30vw, 10rem);
+  padding: 1rem 0.75rem;
+  border: 2px solid rgb(0 0 0 / 0.6);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.12);
+  color: var(--on-stage);
+  font: inherit;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button.demo-key {
+  cursor: pointer;
+}
+
+/* Switched-off buttons look the same; they only answer while the stimulus shows. */
+button.demo-key:disabled {
+  cursor: default;
+}
+
+button.demo-key:active:not(:disabled) {
+  border-color: var(--on-stage);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* A choice's icon, e.g. the flanker's arrows. */
+.demo-key__icon {
+  display: flex;
+}
+
+.demo-key__icon > * {
+  width: 2rem;
+  height: auto;
+}
+
+.demo-key__label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.demo-key kbd {
+  min-width: 1.7em;
+  padding: 0 0.4em;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font: inherit;
+  font-size: var(--step--1);
+  opacity: 0.75;
+}
+
+.demo-stop,
+.demo-link {
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--on-stage-soft);
+  font: inherit;
+  font-size: var(--step--1);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.demo-link {
+  padding: 0;
+  font-size: inherit;
+  color: var(--on-stage);
+}
+
+.demo-stop:hover,
+.demo-link:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Debrief */
+.demo-debrief {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  max-width: 40rem;
+}
+
+.demo-debrief__title {
+  font-size: var(--step-3);
+  outline: none;
+}
+
+.demo-debrief__headline {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  color: var(--on-stage-soft);
+}
+
+.demo-debrief__number {
+  font-size: clamp(3.5rem, 12vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--on-stage);
+}
+
+.demo-debrief__explain {
+  max-width: 36rem;
+  margin: 0;
+  color: var(--on-stage-soft);
+}
+
+/* The response-time chart from rtPlot.ts */
+.demo-plot {
+  width: 100%;
+  max-width: 30rem;
+  margin: 0.5rem 0 0;
+}
+
+.demo-plot svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.demo-plot__grid {
+  stroke: rgb(0 0 0 / 0.15);
+}
+
+.demo-plot__tick,
+.demo-plot__label {
+  font-family: var(--font);
+  font-size: 13px;
+  fill: var(--on-stage-soft);
+}
+
+.demo-plot__label {
+  font-weight: 700;
+  fill: var(--on-stage);
+}
+
+.demo-plot__mean {
+  stroke: var(--on-stage-light);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.demo-plot figcaption {
+  margin-top: 0.5rem;
+  font-size: var(--step--1);
+  color: var(--on-stage-soft);
+}
+
+.demo-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 2.5rem;
+  margin: 0;
+}
+
+.demo-stats div {
+  display: grid;
+}
+
+.demo-stats dt {
+  font-size: var(--step--1);
+  color: var(--on-stage-soft);
+}
+
+.demo-stats dd {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The debrief's buttons and notes, from the plugin's buttons and prompt. */
+.demo:has(.demo-debrief) #jspsych-html-button-response-btngroup {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.demo-note {
+  max-width: 34rem;
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--on-stage-soft);
+}
+
+.demo .jspsych-content > .demo-note + .demo-note {
+  margin-top: -1rem;
+}

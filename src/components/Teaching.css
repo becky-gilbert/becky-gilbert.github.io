@@ -1,0 +1,47 @@
+.section__body > .activities + .activities {
+  margin-top: 2.75rem;
+}
+
+.section__body .activities h3 {
+  font-size: var(--step-1);
+}
+
+.activities ul {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activities li {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.activities p {
+  margin: 0;
+}
+
+.activities__years {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.activities__detail {
+  margin-top: 0.2rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 560px) {
+  .activities li {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .activities__years {
+    font-size: var(--step--1);
+    font-weight: 700;
+  }
+}

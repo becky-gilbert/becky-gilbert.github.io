@@ -1,0 +1,18 @@
+/*
+ * The flanker task's own styles: just the arrows. Everything else on its
+ * screens comes from ../shared/demo.css.
+ */
+
+.flanker-arrows {
+  display: flex;
+  gap: clamp(0.25rem, 1.5vw, 1rem);
+}
+
+.flanker-arrows .flanker-arrow {
+  width: clamp(2.75rem, 12vw, 6rem);
+  height: auto;
+}
+
+.flanker-arrow--right {
+  transform: scaleX(-1);
+}

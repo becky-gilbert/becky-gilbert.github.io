@@ -1,0 +1,36 @@
+/* The closing band goes back to the experiment's grey stage. */
+.section.contact {
+  border-top: 0;
+  background: var(--stage);
+  color: var(--on-stage);
+  --focus: var(--on-stage-light);
+}
+
+/* Lets the email size itself to this column (cqi units) rather than the window. */
+.contact .section__body {
+  container-type: inline-size;
+}
+
+.contact .lede {
+  color: var(--on-stage-soft);
+}
+
+.contact__email {
+  display: inline-block;
+  font-size: clamp(1.25rem, 6cqi, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
+.contact__email:hover {
+  text-decoration-thickness: 4px;
+}
+
+.section__body > .contact__links {
+  margin-top: 2rem;
+  font-weight: 700;
+}

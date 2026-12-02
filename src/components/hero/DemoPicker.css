@@ -1,0 +1,93 @@
+/*
+ * Demo cards on the hero's grey stage. They're drawn like the demos'
+ * response keys, so picking a demo feels like the first answer.
+ */
+
+.picker {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.picker__title {
+  font-size: var(--step-1);
+}
+
+.picker__list {
+  display: grid;
+  /* As many columns as fit, each at least 15rem wide. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picker__card {
+  /* The button's ::after below is positioned against this. */
+  position: relative;
+  display: grid;
+  /* Name, description, time. The description row stretches, so the times line up across a row of cards. */
+  grid-template-rows: auto 1fr auto;
+  gap: 0.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 2px solid rgb(0 0 0 / 0.6);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.12);
+  text-align: left;
+}
+
+.picker__card:hover {
+  border-color: var(--on-stage);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* The focus ring goes round the whole card, not just its name. */
+.picker__card:has(:focus-visible) {
+  outline: 3px solid var(--on-stage-light);
+  outline-offset: 3px;
+}
+
+.picker__name {
+  font-size: var(--step-1);
+}
+
+.picker__button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.picker__button:focus-visible {
+  outline: none;
+}
+
+/* Stretch the button's click area over the whole card. */
+.picker__button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.picker__about,
+.picker__time {
+  margin: 0;
+}
+
+.picker__time {
+  padding-top: 0.25rem;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+
+.picker__card:not(:hover) .picker__about,
+.picker__card:not(:hover) .picker__time {
+  color: var(--on-stage-soft);
+}

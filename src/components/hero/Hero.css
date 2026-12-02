@@ -1,0 +1,128 @@
+/* The experiment screen. Everything here sits on the grey "stage". */
+.hero {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 6.5rem var(--gutter) 4.5rem;
+  background: var(--stage);
+  color: var(--on-stage);
+  text-align: center;
+}
+
+.hero :focus-visible {
+  outline-color: var(--on-stage-light);
+}
+
+.hero__stage {
+  width: 100%;
+  max-width: 56rem;
+  outline: none;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.hero__note {
+  margin: 0;
+  max-width: 34rem;
+  font-size: var(--step--1);
+  color: var(--on-stage-soft);
+}
+
+
+/* Intro: a fixation cross, then the name appears in its place. */
+.intro {
+  display: grid;
+  justify-items: center;
+}
+
+.intro__fixation,
+.intro__name {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+
+.intro__fixation {
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--on-stage-light);
+  opacity: 0;
+}
+
+.intro__name {
+  font-family: monospace;
+  font-size: var(--step-hero);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+.intro__tagline {
+  max-width: 30ch;
+  margin: 1.75rem 0 0;
+  font-size: clamp(1.3125rem, 2.6vw, 1.75rem);
+  line-height: 1.35;
+  color: var(--on-stage-soft);
+}
+
+.intro__actions {
+  margin-top: 2.5rem;
+}
+
+.intro__note {
+  margin-top: 1.25rem;
+}
+
+/* The demo cards, shown once there's more than one demo. */
+.intro__demos {
+  width: 100%;
+  margin-top: 2.5rem;
+}
+
+.intro__demos + .intro__actions {
+  margin-top: 1.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Stimulus onsets in experiments are instant, so these use steps(), not fades. */
+  .intro__fixation {
+    animation: fixation 850ms steps(1, end) both;
+  }
+
+  .intro__name {
+    animation: onset 850ms steps(1, end) both;
+  }
+
+  .intro__tagline,
+  .intro__demos,
+  .intro__actions,
+  .intro__note {
+    animation: rise 500ms 950ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+/* Back from the experiment, show the intro straight away. */
+.intro--back > * {
+  animation: none;
+}
+
+@keyframes fixation {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes onset {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to { opacity: 1; transform: none; }
+}

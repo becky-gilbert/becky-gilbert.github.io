@@ -1,0 +1,115 @@
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role {
+  position: relative;
+  padding: 0 0 2.75rem 2.25rem;
+}
+
+/* The vertical line joining the dots */
+.role::before {
+  content: '';
+  position: absolute;
+  left: calc(0.5rem - 1px);
+  top: 0.75rem;
+  bottom: -0.25rem;
+  width: 2px;
+  background: var(--rule);
+}
+
+.role:last-child {
+  padding-bottom: 0;
+}
+
+.role:last-child::before {
+  display: none;
+}
+
+/* The dot, coloured by start year (set inline from Work.tsx) */
+.role::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.3rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+
+.role__years {
+  margin: 0 0 0.25rem;
+  font-size: var(--step--1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.section__body .role__title {
+  font-size: var(--step-1);
+}
+
+.role__org {
+  margin: 0.2rem 0 0;
+}
+
+.role__detail {
+  margin: 0.4rem 0 0;
+  color: var(--ink-soft);
+}
+
+.role__points {
+  margin: 0.9rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.role__points li + li {
+  margin-top: 0.45rem;
+}
+
+.role__points li::marker {
+  color: var(--ink-soft);
+}
+
+.earlier {
+  padding: 0;
+  list-style: none;
+}
+
+.earlier li {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.earlier__years {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.skills {
+  display: grid;
+  gap: 1rem;
+}
+
+.skills dt {
+  font-weight: 700;
+}
+
+.skills dd {
+  margin: 0.1rem 0 0;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 480px) {
+  .earlier li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
