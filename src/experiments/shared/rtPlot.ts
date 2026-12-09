@@ -9,13 +9,20 @@ export interface PlotRow {
   condition: string
   /** Shown at the left of the row. Keep it short. */
   label: string
-  /** The dots' fill. Leave it out to use pink, then black, then white. */
+  /** The dots' fill. Leave it out to use pink and black in turn. */
   fill?: string
 }
 
 // Every dot has a black outline: pink alone is too close to the grey stage's
 // lightness to stand out.
-const FILLS = ['var(--accent)', 'var(--on-stage)', 'var(--on-stage-light)']
+const FILLS = ['var(--accent)', 'var(--on-stage)']
+
+// The average: a black line drawn over a wider grey one, so it stays visible
+// where it crosses black dots.
+const meanMarker = (x: number, y: number) => {
+  const ends = `x1="${x}" x2="${x}" y1="${y - 18}" y2="${y + 18}"`
+  return `<line class="demo-plot__mean-edge" ${ends}/><line class="demo-plot__mean" ${ends}/>`
+}
 
 const W = 420
 const MARGIN = { left: 78, right: 14, top: 14, bottom: 34 }
@@ -59,14 +66,13 @@ export function rtPlot(results: Result[], rows: PlotRow[]): string {
         )
         .join('')
       const m = means[i]
-      const meanLine =
-        m === null ? '' : `<line class="demo-plot__mean" x1="${x(m)}" x2="${x(m)}" y1="${y - 18}" y2="${y + 18}"/>`
+      const meanLine = m === null ? '' : meanMarker(x(m), y)
       return `<text class="demo-plot__label" x="${MARGIN.left - 14}" y="${y + 5}" text-anchor="end">${row.label}</text>${dots}${meanLine}`
     })
     .join('')
 
   return `<figure class="demo-plot">
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Your reaction times. ${description}.">${grid}${plotted}</svg>
-    <figcaption>Reaction time in milliseconds. Each dot is one trial; hollow dots are wrong answers. The white line is your average for correct answers.</figcaption>
+    <figcaption>Reaction time in milliseconds. Each dot is one trial; hollow dots are wrong answers. The thick black line is your average for correct answers.</figcaption>
   </figure>`
 }

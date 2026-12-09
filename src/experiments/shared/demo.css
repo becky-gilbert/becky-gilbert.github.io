@@ -77,7 +77,7 @@
   font-size: clamp(3rem, 8vw, 5rem);
   font-weight: 300;
   line-height: 1;
-  color: var(--on-stage-light);
+  color: var(--on-stage);
 }
 
 .demo-feedback {
@@ -95,7 +95,7 @@
 }
 
 .demo-feedback--wrong {
-  color: var(--on-stage-light);
+  color: var(--on-stage);
 }
 
 .demo-feedback--timeout {
@@ -264,8 +264,15 @@ button.demo-key:active:not(:disabled) {
 }
 
 .demo-plot__mean {
-  stroke: var(--on-stage-light);
+  stroke: var(--on-stage);
   stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* A wider grey line under the average, so it still shows on top of black dots. */
+.demo-plot__mean-edge {
+  stroke: var(--stage);
+  stroke-width: 9;
   stroke-linecap: round;
 }
 

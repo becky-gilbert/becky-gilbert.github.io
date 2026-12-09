@@ -10,7 +10,7 @@
 }
 
 .hero :focus-visible {
-  outline-color: var(--on-stage-light);
+  outline-color: var(--on-stage);
 }
 
 .hero__stage {
@@ -50,7 +50,7 @@
   font-size: clamp(3rem, 8vw, 5rem);
   font-weight: 300;
   line-height: 1;
-  color: var(--on-stage-light);
+  color: var(--on-stage);
   opacity: 0;
 }
 

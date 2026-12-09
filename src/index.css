@@ -15,16 +15,13 @@
   --focus: #9f2d60;
 
   /*
-    The experiment "stage" and anything drawn on it. Pink and this grey are
-    almost equally light, so pink can't be text here: it fills things you can
-    press, with black on top.
+    The experiment "stage" and anything drawn on it. Everything on the stage is black,
+    including the fixation cross and focus rings. Pink is close to this grey's lightness, so
+    it isn't used for text (fills things you can press, with black on top).
   */
-  --stage: #949494;
+  --stage: #adadad;
   --on-stage: #000000;
   --on-stage-soft: #141414;
-  /* White: the fixation cross, focus rings and large text only (3:1). This grey
-     is as light as it can go with white still readable on it. */
-  --on-stage-light: #ffffff;
   --accent: var(--pink);
   --on-accent: #000000;
 

@@ -3,7 +3,7 @@
   border-top: 0;
   background: var(--stage);
   color: var(--on-stage);
-  --focus: var(--on-stage-light);
+  --focus: var(--on-stage);
 }
 
 /* Lets the email size itself to this column (cqi units) rather than the window. */

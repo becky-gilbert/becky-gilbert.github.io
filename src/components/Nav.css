@@ -18,7 +18,7 @@
   -webkit-backdrop-filter: none;
   --nav-ink: var(--on-stage);
   --nav-soft: var(--on-stage-soft);
-  --focus: var(--on-stage-light);
+  --focus: var(--on-stage);
 }
 
 .nav__inner {
