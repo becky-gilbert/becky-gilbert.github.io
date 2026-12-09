@@ -27,7 +27,11 @@ export const teachingGroups: { heading: string; items: Activity[] }[] = [
         years: '2022 to present',
         detail: 'Helping researchers build and debug studies, and maintaining the researcher documentation.',
       },
-      { title: 'jsPsych GitHub Discussions forum: researcher support', years: '2020 to present' },
+      {
+        title: 'jsPsych GitHub Discussions forum: researcher support',
+        years: '2020 to present',
+        detail: 'Replied in 420+ discussions, with 200+ replies accepted as answers.',
+      },
     ],
   },
   {
@@ -53,8 +57,7 @@ export const teachingGroups: { heading: string; items: Activity[] }[] = [
       {
         title: 'Invited participant, Maintainer Summit, GitHub Universe',
         years: '2022',
-        detail:
-          "Open-source maintainers worked on common maintainer problems and gave feedback to GitHub's product teams.",
+        detail: "A workshop on common maintainer problems, with feedback to GitHub's product teams.",
       },
       { title: 'Author of the jsPsych Code of Conduct', years: '2019' },
       { title: 'Web-based experiment management committee, MRC CBU', years: '2017 to 2022' },

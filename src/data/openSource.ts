@@ -14,7 +14,7 @@ export const openSourceSummary =
 export const projects: Project[] = [
   {
     name: 'Children Helping Science (Lookit)',
-    role: 'Core developer',
+    role: 'Lead developer',
     years: '2022 to present',
     description:
       "370+ merged pull requests across the platform's repositories: the Django backend, the lookit-jspsych packages, the original Ember experiment runner, the researcher documentation and the Kubernetes deployment.",
@@ -38,8 +38,8 @@ export const projects: Project[] = [
     name: 'Pushkin',
     role: 'Developer',
     years: '2026',
-    description:
-      'Fixes to continuous integration and end-to-end tests, and error handling in the CLI and Docker builds.',
+    // What I did is under Work, so this just says what the project is.
+    description: 'An open-source platform for building and running large-scale online experiments.',
     links: [{ label: 'pushkin-consortium/pushkin', href: 'https://github.com/pushkin-consortium/pushkin' }],
   },
   {

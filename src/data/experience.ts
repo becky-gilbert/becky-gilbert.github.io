@@ -17,10 +17,20 @@ export const roles: Role[] = [
     detail:
       'Science and Technology Futures, Inc. (nonprofit) since July 2026; Massachusetts Institute of Technology, 2022 to June 2026. Remote.',
     points: [
-      'Core developer and maintainer of the CHS platform: a Django/PostgreSQL application with a Celery/RabbitMQ task queue, deployed with Docker and Kubernetes on Google Cloud, with participant video in AWS S3 processed through Lambda webhooks.',
+      'Lead developer and maintainer of the CHS platform: a Django/PostgreSQL application with a Celery/RabbitMQ task queue, containerized with Docker and deployed on Kubernetes (Google Cloud), with participant video in AWS S3 processed through Lambda webhooks.',
       'Designed and built the jsPsych study type and the open-source lookit-jspsych packages: webcam and audio recording with direct upload to S3, camera and microphone checks, recorded video consent and assent, surveys, and exit handling.',
       "Replaced the platform's third-party webcam service with an in-house RecordRTC and S3 pipeline, which has recorded more than 43,500 sessions.",
       "Built researcher data tools, including streaming ZIP export for large video downloads and recovery of incomplete uploads, and scoped the platform's 2026 move from MIT to a nonprofit.",
+    ],
+  },
+  {
+    start: 2026,
+    end: 2026,
+    title: 'Developer, Pushkin',
+    org: 'MGH Institute of Health Professions',
+    detail: 'With Dr Josh Hartshorne. Remote.',
+    points: [
+      'Fixed continuous integration and end-to-end tests, and improved error handling in the CLI and Docker builds, for Pushkin, an open-source platform for building and running large-scale online experiments.',
     ],
   },
   {
@@ -32,7 +42,7 @@ export const roles: Role[] = [
     points: [
       'Core developer for jsPsych 6.2 through 7.0, including the move to a modular architecture of ES6 classes published as npm packages, and the migration documentation.',
       'Added the preload plugin, timeline event hooks, standardized response data, updated keyboard handling and a CORS-safe mode for running experiments from local files; created the survey plugin.',
-      "Expanded the Jest test suite, reviewed pull requests and answered researchers' questions on GitHub Discussions (400+ comments, 200+ accepted answers).",
+      'Expanded the Jest test suite, reviewed pull requests, triaged issues and answered questions on GitHub Discussions.',
     ],
   },
   {

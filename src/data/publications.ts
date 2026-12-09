@@ -14,6 +14,16 @@ const doi = (id: string): ExternalLink => ({ label: 'DOI', href: `https://doi.or
 
 export const softwarePublications: Publication[] = [
   {
+    authors:
+      'Demetriou, I., Attaheri, A., Bingham, T., Duckett, W., Bridge, L., Raykov, P., Tsvetanov, K. A., Correia, M. M., Apšvalka, D., Crespo-García, M., Campbell, K., Morcom, A., Mitchell, D. J., Rowe, J., Wolpe, N., Henderson, S. E., Cam-CAN, & Henson, R.',
+    year: 2026,
+    title:
+      'The Cambridge Centre for Ageing and Neuroscience (Cam-CAN) longitudinal study protocol: Phase 4 (“Enrichment”) and Phase 5 (“Rescan”)',
+    venue: 'Exploration of Neuroscience',
+    details: '5, 1006138',
+    links: [doi('10.37349/en.2026.1006138')],
+  },
+  {
     authors: 'de Leeuw, J. R., Gilbert, R. A., & Luchterhandt, B.',
     year: 2023,
     title: 'jsPsych: Enabling an open-source collaborative ecosystem of behavioral experiments',
@@ -159,9 +169,10 @@ export const researchPublications: Publication[] = [
   },
   {
     authors: 'Gilbert, R. A., Hitch, G. J., & Hartley, T.',
-    year: 2016,
-    title: 'Temporal precision and the capacity of auditory-verbal short-term memory',
+    year: 2017,
+    title: 'Temporal precision and the capacity of auditory–verbal short-term memory',
     venue: 'Quarterly Journal of Experimental Psychology',
+    details: '70(12), 2403–2418',
     links: [doi('10.1080/17470218.2016.1239749')],
   },
 ]
